@@ -1,0 +1,97 @@
+/* Compatibility only: the upstream InTruth stylesheet supplies the layout.
+   Host positioning and existing Toil controls remain isolated in Shadow DOM. */
+:host {
+  --bg:#101010; --surface:#181818; --line:#292929; --text:#e8e8e8;
+  --muted:#a0a0a0; --gold:#d8d8d8; --blue:#a9bbd7;
+  --green:#83c79b; --red:#e59494; --amber:#d4ba79;
+}
+#rtfc-panel {
+  position:relative; inset:auto; width:100%; height:100%; max-height:none;
+  min-height:0; background:rgba(13,13,13,.94); font:14px/1.5 'Inter','Segoe UI',Arial,sans-serif;
+  color:var(--text); border:1px solid #ffffff14;
+}
+#rtfc-header { gap:6px; }
+.rtfc-dot { background:#c7c7c7; }
+.rtfc-header-actions button { color:#b0b0b0; }
+#rtfc-settings,#rtfc-close { color:#b6b6b6; }
+#rtfc-header > span { white-space:nowrap; }
+#rtfc-body { min-height:0; overflow:hidden; }
+#rtfc-transcript-section { flex-shrink:0; }
+#rtfc-transcript-feed { max-height:65px; color:#a6a6a6; }
+#rtfc-interim { margin:0; color:#9b9b9b; min-height:0; max-height:38px; overflow:hidden; }
+.status-line { padding:4px 14px 0; font-size:10px; color:#aaa; }
+.status-line .seek { min-height:20px; }
+.rtfc-section-label { color:#a2a2a2; }
+.rtfc-toggle-btn { color:#aaa; }
+#rtfc-claims-section { flex-shrink:0; }
+#rtfc-claim-feed { max-height:90px; overflow:auto; }
+.rtfc-claim-bullet { overflow-wrap:anywhere; border-bottom-width:1px; }
+#rtfc-verdicts-section { flex:1; min-height:0; display:flex; flex-direction:column; }
+.feed-bar { padding:3px 12px 5px; flex-shrink:0; }
+.filter { flex-wrap:wrap; }
+.filter button { padding:3px 5px; font-size:9px; }
+.filter button.active { color:#e8e8e8; background:#ffffff17; }
+.feed { padding:4px 12px 8px; }
+#panel-feed .rtfc-verdict { margin-bottom:8px; background:#ffffff06; padding:10px 12px; gap:4px; animation:none; }
+#panel-feed .entry::before { display:none; }
+.rtfc-verdict--green { border-color:#83c79b38; }
+.rtfc-verdict--red { border-color:#e5949438; }
+.rtfc-verdict--yellow { border-color:#d4ba7930; }
+.rtfc-verdict--teal { border-color:#83c7b938; }
+.rtfc-verdict-header { padding:0; }
+.rtfc-badge { color:var(--verdict-color); font-size:10px; font-weight:600; white-space:normal; }
+.rtfc-timestamp { min-height:18px; color:#aaa; }
+.rtfc-claim,.rtfc-explanation { padding:0; margin:0; line-height:1.5; overflow-wrap:anywhere; }
+.rtfc-claim { font-size:12px; color:#c7c7c7; font-weight:400; }
+.rtfc-explanation { font-size:11px; color:#a0a0a0; }
+.rtfc-sources { align-items:center; padding:0; border:0; }
+.rtfc-sources a { color:var(--blue); }
+.rtfc-sources .disclosure { margin-left:auto; font-size:10px; padding:3px; }
+.card-speaker { align-self:flex-start; margin:2px 0; }
+.detail { padding:8px 0 0; }
+.rtfc-empty { color:#999; padding:12px 0; }
+.panel-foot { padding:4px 12px 6px; background:transparent; }
+.foot-actions { min-height:25px; }
+.foot-actions .ib { width:23px; height:23px; }
+.foot-actions .ib .icon { width:14px; height:14px; }
+.demo-label { margin-top:2px; padding-top:3px; color:#a6a6a6; }
+.intruth-credit { display:block; font-size:9px; color:#9b9b9b; padding-top:2px; }
+.rtfc-error-toast { color:#b7b7b7; background:#ffffff09; border-color:#ffffff13; }
+.panel.large .rtfc-claim,.panel.large .rtfc-explanation { font-size:14px; }
+.panel[data-font-size="small"] .rtfc-claim,.panel[data-font-size="small"] .rtfc-explanation { font-size:10px; }
+#rtfc-settings-drawer { flex-shrink:0; }
+.rtfc-setting-label { color:#aaa; }
+.rtfc-setting-options button { color:#aaa; }
+.rtfc-setting-options button.active { color:#eee; }
+@media(prefers-reduced-motion:reduce){.rtfc-dot{animation:none}}
+
+/* Restrained editorial hierarchy: claims first, compact transcript row,
+   plain verdict labels and a short reason with full evidence on demand. */
+#rtfc-header { padding: 10px 12px; }
+#rtfc-header > span { font-size: 14px; letter-spacing: -.2px; }
+.rtfc-dot { animation: none; width: 5px; height: 5px; }
+#rtfc-claims-section { padding-bottom: 6px; }
+#rtfc-claims-section .rtfc-section-header { padding: 10px 12px 5px; }
+.rtfc-section-label { font: 500 12px/1.4 'Inter','Segoe UI',Arial,sans-serif; text-transform: none; letter-spacing: 0; color: #ddd; }
+#rtfc-claim-feed { max-height: 150px; gap: 5px; padding: 2px 12px 3px 25px; }
+.rtfc-claim-bullet { font-size: 12px; line-height: 1.45; padding-bottom: 4px; }
+.rtfc-claim-empty { list-style: none; margin-left: -12px; font-size: 11px; color: #999; }
+#rtfc-transcript-section { padding-bottom: 4px; }
+#rtfc-transcript-section .rtfc-section-header { padding: 5px 12px; gap: 8px; }
+#rtfc-transcript-feed { max-height: none; font-size: 11px; padding: 0 12px 3px; opacity: .8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.status-line { padding: 0; font-size: 10px; gap: 5px; text-transform: none; letter-spacing: 0; }
+.status-time { margin-left: 4px; }
+.feed-bar { padding: 4px 12px 7px; }
+.filter button { font: 500 10px/1.4 'Inter','Segoe UI',Arial,sans-serif; padding: 3px 7px; border-radius: 3px; }
+.rtfc-setting-options button { font-family: 'Inter','Segoe UI',Arial,sans-serif; }
+#panel-feed .rtfc-verdict { border-radius: 6px; padding: 10px; gap: 6px; }
+.rtfc-badge { flex: 0 1 auto; font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.rtfc-timestamp { margin-left: auto; }
+.rtfc-claim { font-style: normal; font-size: 13px; font-weight: 500; color: #e5e5e5; }
+.rtfc-explanation { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+.entry:has(.disclosure[aria-expanded="true"]) .rtfc-explanation { display: block; }
+.rtfc-sources .disclosure { padding: 3px 0; }
+.panel-foot { padding: 3px 12px 5px; }
+.demo-label { font-size: 10px; border-top: 0; }
+.intruth-credit { color: #949494; font-size: 9px; }
+.pulse { font-weight: 600; border-radius: 8px; }

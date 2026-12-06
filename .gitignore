@@ -1,0 +1,17 @@
+node_modules/
+.env
+dist/
+test-results/
+*.log
+.test-build/
+.release-stage/
+.tol-origins*
+
+.toil-speakers/
+.toil-env-*/
+.models/
+.upstream/
+.venv/
+.samples/
+.partial-node_modules/
+__pycache__/

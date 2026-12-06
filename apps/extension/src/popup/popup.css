@@ -1,0 +1,29 @@
+/* InTruth's upstream popup.css is loaded first. Toil retains its server
+   connection, permission controls and language preferences. */
+:root { color-scheme:dark; background:#0d0d0d; }
+body { width:280px; background:#0d0d0d; }
+.header { gap:6px; }
+.title { font-weight:600; }
+#options { margin-left:auto; background:none; border:0; color:#a0a0a0; font:inherit; font-size:15px; cursor:pointer; }
+.current-page { display:flex; flex-direction:column; gap:3px; }
+.eyebrow,.key-label { color:#a3a3a3; font-size:10px; text-transform:uppercase; letter-spacing:.04em; }
+h1 { font-size:13px; font-weight:500; line-height:1.4; overflow-wrap:anywhere; }
+#page-site { color:#999; font-size:11px; overflow-wrap:anywhere; }
+.status { color:#aaa; line-height:1.4; }
+fieldset { border:0; }
+legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.mode,.auto-option { display:flex; align-items:flex-start; gap:6px; font-size:11px; line-height:1.45; cursor:pointer; }
+.mode input,.auto-option input { accent-color:#d9d9d9; flex:none; margin-top:2px; }
+.mode b { font-weight:500; }
+.mode small,.auto-option small { display:block; color:#999; font-size:10px; }
+.toggle-btn { background:#e7e7e7; color:#161616; }
+.toggle-btn.active { background:#383838; color:#ddd; }
+.key-input { font-size:12px; color:#ddd; }
+.stop { border:0; background:none; color:#bdbdbd; font-size:11px; text-align:left; cursor:pointer; }
+footer { color:#999; font-size:10px; line-height:1.45; }
+footer a { color:#aaa; }
+.interface-language { display:flex; gap:4px; margin-left:auto; white-space:nowrap; color:#777; align-items:center; font-size:10px; }
+.interface-language button { background:none; border:0; color:#9a9a9a; cursor:pointer; font-size:10px; padding:4px; }
+.interface-language button[aria-pressed="true"] { color:#fff; }
+[hidden] { display:none!important; }
+button:focus-visible,input:focus-visible,select:focus-visible { outline:1px solid #ddd; outline-offset:3px; }

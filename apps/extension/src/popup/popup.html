@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Toil · Одоогийн tab</title>
+    <link rel="stylesheet" href="intruth-popup.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <span class="title">Toil</span
+        ><button id="options" class="icon-button" aria-label="Холболт ба тохиргоо" title="Тохиргоо">
+          ⚙
+        </button>
+      </header>
+      <p class="status" id="status" role="status" aria-live="polite">Уншиж байна…</p>
+      <section class="current-page">
+        <p id="page-kind" class="eyebrow">ОДООГИЙН TAB</p>
+        <h1 id="page-title">Хуудсыг таньж байна…</h1>
+        <p id="page-site"></p>
+      </section>
+      <div class="keys-section"><div class="key-field"><label class="key-label" for="languageSelect">Хэл</label><div class="lang-row"><select class="key-input key-select" id="languageSelect"><option value="mn">Монгол</option><option value="en">English</option></select></div></div></div>
+
+      <fieldset hidden>
+        <legend>Сонсох горим</legend>
+        <label class="mode"
+          ><input type="radio" name="mode" value="live" checked /><span
+            ><b>Бодит яриаг сонсох</b><small>Серверийн холболт шаардлагатай</small></span
+          ></label
+        ><label class="mode"
+          ><input type="radio" name="mode" value="demo" /><span
+            ><b>Эхлээд жишээгээр үзэх</b><small>Аудио авахгүй · бэлэн жишээ</small></span
+          ></label
+        >
+      </fieldset>
+      <button id="start" class="toggle-btn" disabled>Эхлэх</button
+      ><button id="stop" class="toggle-btn active" hidden>Дуусгах</button>
+      <label class="auto-option"
+        ><input id="auto-site" type="checkbox" disabled /><span
+          >Автомат самбар<small
+            >Дуу автоматаар авахгүй.</small
+          ></span
+        ></label
+      >
+      <button id="saved-sessions" class="stop" type="button">Сонсголууд</button>
+      <footer>Дуу зөвхөн зөвшөөрлөөр.<br /><a href="https://github.com/rpanigrahi222/intruth-factcheck" target="_blank" rel="noopener noreferrer">InTruth · Risha Panigrahi</a></footer>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

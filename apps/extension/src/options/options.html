@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ТОЛЬ AI · Тохиргоо</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header><span class="mark" aria-hidden="true">◒</span><strong>toil</strong></header>
+      <div class="intro"><h1>Тохиргоо</h1></div>
+      <section class="auto-settings">
+        <div class="section-label">
+          <span>АВТО</span>
+          <h2>Самбар хэзээ нээгдэх вэ?</h2>
+        </div>
+        <label class="site-choice"
+          ><input id="auto-enabled" type="checkbox" /><span
+            >Сонгосон сайтуудад видео илрэхэд самбар өөрөө нээгдэх</span
+          ></label
+        >
+        <p class="hint">
+          Анхнаасаа унтраалттай. Энэ нь дуу автоматаар авах зөвшөөрөл биш. Дуу зөвхөн toolbar дахь
+          Toil цэсний «Энэ tab-ийг сонсох» товшилтоор дамжина.
+        </p>
+        <div id="auto-sites"></div>
+        <p class="hint">
+          Өөр мэдээний сайтыг тухайн хуудсын Toil цэснээс нэмж болно. Бүтэн холбоос, үзсэн хуудсын
+          түүх хадгалахгүй; зөвхөн сонгосон сайтын хаяг хадгална.
+        </p>
+        <button id="save-auto" type="button" class="text-button">
+          Автомат самбарын тохиргоог хадгалах ↗
+        </button>
+        <p id="auto-status" role="status" aria-live="polite" class="hint"></p>
+      </section>
+      <form id="settings-form">
+        <section>
+          <div class="section-label">
+            <span>01</span>
+            <h2>Холболт</h2>
+          </div>
+          <label for="endpoint">Серверийн хаяг</label
+          ><input
+            id="endpoint"
+            name="endpoint"
+            type="url"
+            required
+            placeholder="http://localhost:8787"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p class="hint">HTTPS хаяг ашиглана. Компьютер дээрх туршилтад localhost зөвшөөрнө.</p>
+          <label for="token">Сессийн нэвтрэх токен <span>· шаардлагатай бол</span></label
+          ><input
+            id="token"
+            type="password"
+            autocomplete="off"
+            maxlength="300"
+            placeholder="Богино хугацааны серверийн токен"
+          />
+          <p class="hint">
+            Үйлчилгээ үзүүлэгчийн API түлхүүр энд оруулахгүй. Токен зөвхөн браузерын энэ сессэд
+            хадгалагдана. Хоосон үлдээвэл одоогийн токен хэвээр.
+          </p>
+          <p id="token-state" class="hint"></p>
+          <div class="pairing">
+            <label for="pair-code">Студийн 6 оронтой холбох код</label>
+            <input
+              id="pair-code"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="123456"
+            />
+            <button id="pair-server" type="button" class="text-button">
+              Локал сервертэй холбох ↗
+            </button>
+            <p class="hint">
+              START-TOL студийн «Холболт» хэсгээс код авна. API түлхүүр энд оруулахгүй.
+            </p>
+          </div>
+        </section>
+        <section>
+          <div class="section-label">
+            <span>02</span>
+            <h2>Сонсох ба тунгаах</h2>
+          </div>
+          <div class="columns">
+            <div>
+              <label for="language">Ярианы хэл</label
+              ><select id="language">
+                <option value="mn">Монгол</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div>
+              <label for="mode">Эхлэх горим</label
+              ><select id="mode">
+                <option value="demo">Туршилтын жишээ</option>
+                <option value="live">Шууд сонсох</option>
+              </select>
+            </div>
+          </div>
+          <label for="cutoff">Баримтын хугацааны хязгаар <span>· сонголтоор</span></label
+          ><input id="cutoff" type="date" />
+          <p class="hint">
+            Өмнөх үеийн мэдэгдлийг шалгахдаа тухайн өдрийг сонгоно. Хоосон бол одоогийн баримтаар
+            шалгана.
+          </p>
+          <label for="font">Бичвэрийн хэмжээ</label
+          ><select id="font">
+            <option value="normal">Энгийн</option>
+            <option value="large">Том</option>
+          </select>
+        </section>
+        <section class="privacy">
+          <div class="section-label">
+            <span>03</span>
+            <h2>Таны мэдэлд</h2>
+          </div>
+          <p>
+            Сонгосон цонхны дуу серверээр дамжин яриа таних үйлчилгээнд очно. Бичвэрийг баримт
+            шалгахад ашиглана. Түүхий дууг энэ өргөтгөл файл болгон хадгалахгүй.
+          </p>
+          <p>
+            Сонсголыг зогсоох, сессийн бичвэр ба токеныг устгах боломжтой. Сервер болон үйлчилгээ
+            үзүүлэгчийн хадгалалтын бодлого тусдаа үйлчилнэ.
+          </p>
+          <button id="delete-data" class="text-button" type="button">
+            Энэ сессийн мэдээллийг устгах ↗
+          </button>
+        </section>
+        <div class="save-row">
+          <span id="status" role="status" aria-live="polite"
+            >Холболт ба токен зөвхөн энэ сессэд; автомат самбарын сонголт энэ төхөөрөмжид
+            хадгалагдана.</span
+          ><button class="primary" type="submit">Хадгалах <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+
+      <section id="sessions" class="session-library" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Хадгалсан сонсгол</h2>
+        <p id="saved-status" role="status"></p>
+        <ul id="saved-list"></ul>
+        <article id="saved-detail" hidden></article>
+      </section>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

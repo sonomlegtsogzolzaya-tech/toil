@@ -1,0 +1,38 @@
+{
+  "name": "tol-ai",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Mongolian evidence lens \u2014 independent implementation",
+  "scripts": {
+    "lint": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+    "format": "node node_modules/prettier/bin/prettier.cjs --write apps packages scripts tests *.mjs *.json README.md docs/*.md",
+    "build": "node scripts/build.mjs",
+    "dev": "node dist/api/server.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "test:e2e": "node tests/e2e/studio.mjs",
+    "test:e2e:release": "node tests/e2e/release.mjs",
+    "test:e2e:chimege": "node tests/e2e/chimege-pipeline.mjs",
+    "test:e2e:design": "node tests/e2e/redesign.mjs",
+    "check": "node scripts/check.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.51.1",
+    "@types/chrome": "^0.0.315",
+    "@types/node": "^22.13.10",
+    "@types/ws": "^8.18.0",
+    "esbuild": "^0.25.1",
+    "eslint": "^10.11.0",
+    "prettier": "^3.9.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.71.0"
+  }
+}

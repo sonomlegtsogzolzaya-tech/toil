@@ -1,0 +1,17 @@
+Copyright (c) 2026 Risha Panigrahi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software for personal, educational, or research purposes, to use,
+copy, modify, and distribute the software, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the software.
+
+2. Commercial use — including selling, licensing, or incorporating this
+   software into a commercial product or service — is not permitted without
+   explicit written permission from the author.
+
+3. Any public use or distribution must credit the original author (Risha Panigrahi)
+   and link to the original repository.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

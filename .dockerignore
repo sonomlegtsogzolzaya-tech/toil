@@ -1,0 +1,17 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!apps/
+!apps/**
+!packages/
+!packages/**
+!scripts/
+!scripts/**
+**/__pycache__
+**/*.pyc
+**/.env*
+**/node_modules
+**/.git
+apps/speech/

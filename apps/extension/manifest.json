@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Toil · Баримтын тусгал",
+  "short_name": "Toil",
+  "version": "0.5.0",
+  "description": "Таны сонгосон цонхны яриаг баримт, эх сурвалжтай тулгана. Монгол хэл дээрх нотолгооны туслах.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "tabCapture", "storage", "offscreen"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Энэ tab-ийг Toil-оор сонсох" },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

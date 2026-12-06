@@ -1,0 +1,8 @@
+node_modules
+dist
+.test-build
+.release-stage
+test-results
+docs/THIRD-PARTY-REFERENCE.md
+docs/SBOM.cdx.json
+pnpm-lock.yaml
